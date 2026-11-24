@@ -4,7 +4,7 @@
 
 ## 1. 准备软件包和官方数据库
 
-1. 取得与本仓库对应的 PlasTrace 0.1.0（install-check-12）完整安装包。当前为内部验收构建，安装包由项目维护者提供。
+1. 打开仓库中的 [PlasTrace 0.1.0 完整安装包](../installers/PlasTrace-0.1.0.tar.gz)，点击下载原始文件的按钮（Download raw file）。同时下载 [SHA256 校验文件](../installers/PlasTrace-0.1.0.tar.gz.sha256)。当前安装包对应内部构建 `install-check-12`。
 2. 按分析对象选择一个数据库。在可联网的机器打开下表的 Zenodo 记录，从 Files 下载对应归档并记下该文件公示的 MD5。将软件包和数据库归档放在运行服务器的可访问位置。服务器已有同一归档时，直接使用原文件。已有解压索引时，使用第 2.2 节。
 3. General 归档约 29.8 GB，解压后的索引约 50.3 GB。为归档、解压索引、工具环境、缓存和分析结果分别预留空间。其他库的归档大小以各自 Zenodo 记录为准。
 
@@ -32,6 +32,8 @@ cd "$PT_MEDIA"
 tar -xzf PlasTrace-0.1.0.tar.gz
 cd PlasTrace-0.1.0
 ```
+
+从 `installers/PlasTrace-0.1.0.tar.gz` 解压得到的独立目录运行安装器。冻结第 12 包会核验目录内的完整文件清单，GitHub 仓库还包含额外文档和版本管理文件，因此安装步骤使用上面的完整安装压缩包。可在解压前于归档所在目录执行 `sha256sum -c PlasTrace-0.1.0.tar.gz.sha256` 核验下载文件。
 
 在解压目录中选择以下一种数据库准备方式。首次安装所需的工具及依赖仍需通过包管理源取得。必要时可用 `--channel-base` 和 `--pip-index-url` 选择站点可达的 Conda 与 Python 镜像。安装器使用已有的 Conda、Mamba 或 Micromamba，也可以通过 `--manager` 指定。如果没有这些工具，安装器会从 Micromamba 官方来源引导安装。
 
