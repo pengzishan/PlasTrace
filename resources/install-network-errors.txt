@@ -1,0 +1,1 @@
+ReadTimeout(Error)?|ConnectTimeout(Error)?|read (operation )?timed out|connection (reset|aborted|refused)|RemoteDisconnected|ChunkedEncodingError|IncompleteRead|Temporary failure in name resolution|Could not resolve host|Network is unreachable|CondaHTTPError: HTTP (000|429|50[0234])|HTTP( Error)?[: ]+(429|50[0234])

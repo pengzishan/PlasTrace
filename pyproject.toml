@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "PlasTrace"
+version = "0.1.0"
+description = "PlasTrace: bacterial isolate reads and assembly graphs to candidate plasmid cluster matrices and offline reports"
+readme = "README.md"
+license = {text = "All rights reserved; internal installation acceptance only"}
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+PlasTrace = "PlasTrace.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["PlasTrace*"]
+
+[tool.setuptools.package-data]
+PlasTrace = ["schema_v01.json", "Dag.smk", "SplitDag.smk"]

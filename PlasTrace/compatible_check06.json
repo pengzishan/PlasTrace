@@ -1,0 +1,33 @@
+{
+  "software_version": "0.1.0",
+  "installation_build": "install-check-06",
+  "code": {
+    "bin_boundary.py": "b54e40cdbc859a6952eebfea0c95fd3981d06dafe79e8442c64ec8c95c2b56e3",
+    "cli.py": "90fe9ac377e8361226f082c5496a1d7ccd07b6dbc19bb4107b9bdeeff893488e",
+    "cohort.py": "4f226454596ea4f2083b8b0698482913383adeea490790e1f71bef0a139385ed",
+    "contracts.py": "6f6b3c8dfbe3fa230dbbfce7b599453fa9d3d2d276591c0f9c9a5fb830a18229",
+    "dag.py": "5a4a9e959e2e6a682dfb69d26c5bd2daa54d642a598639110fa2c1b593f5f073",
+    "Dag.smk": "c69228726638a7678a99269ca6b189eb5b8436e88685d3afae1d6023652a0247",
+    "entries.py": "fa4a31ee4a0d26b46f2ba7fd1a4cacb2e0eaf266368839f5e0cc59c1e55e53ea",
+    "environment.py": "f63b5cd5422fce8bde65f32d2abc832d9cf09f2838f3564f38d747394f937489",
+    "formats.py": "6f72e4fea21946bdae68f6a46de09af041524b1de26db8f83fe21d13b3a077d2",
+    "layout.py": "5a87680b9188a8fd8fb4e9cff168fecd164c91dd5ace947c4c301c1d3c580888",
+    "network.py": "a03e51df3fda0493a69afba7c6327cbaa764a6e98091e79dea7992fd2a962905",
+    "profiles.py": "8790d3d370fa34fe5079547cb0948bbd967453be1b54835fa148685a40a9e837",
+    "reads.py": "ba3eabcec955c975f249c8fe5f140383abbed64d2ecb82a13f34555cced426ae",
+    "release.py": "9cfa7d3e5f7463186c323132841fc43e845aa10be7ca6462d17f15107802a457",
+    "report.py": "e24a22204dfadbc3b07f2280a50d97830a6c73a596c1f72d1e7e341bdf7a4595",
+    "reuse.py": "91a9c8d4b424357a948da05e9c1d4e97bff53ae1ad0c4fbb4434b55a37a6d8d4",
+    "run.py": "233fab936ce4f60d1b672693b19ab174a8a5c2fa7baa219d89f861615ab269a2",
+    "scan.py": "6b7ef4a45ad3cded8a4e7bd5438d74c40707bd940abb98b83d00018926089962",
+    "schema_v01.json": "2886faaff86c444e298a92cd4bd30ecee81b453994c86bc539597225383385b9",
+    "SplitDag.smk": "23f11a9d337941e72884de3327b750ba2df9a7b1031f833ce13477b53339a03c",
+    "split_dag.py": "cb84433ba8826bfdbee36d68966b910155d72e405056514d4507b7c169ff9872",
+    "stages.py": "bc10a7ac3f90ffcf7834ccbb8e75c1fe357aab526be93420446c4985978a3b53",
+    "stage_outputs.py": "072cd0f1737a5d9424b97b10d4ee39f553c28c287b3a011c8fec49789b8f01ea",
+    "timeouts.py": "970ef9bbf20fee0e7f53358f63e08d66bbced09388847339124f433c037d3422",
+    "workflow.py": "1b1c48b752d7912bcc1cf573b5373502e98de373d8bc129056145a0ddc256e7f",
+    "__init__.py": "c62b617af39b2d898d6f8e3b7fab53bd0f67401b94e6c649e4e13473e15a8873",
+    "__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d"
+  }
+}

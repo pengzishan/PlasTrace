@@ -1,0 +1,1 @@
+LibMambaUnsatisfiableError|UnsatisfiableError|PackagesNotFoundError|ResolutionImpossible|No matching distribution found|certificate verify failed|PermissionError

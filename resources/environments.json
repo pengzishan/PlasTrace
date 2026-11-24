@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "platform": "linux-64",
+  "channels": ["conda-forge", "bioconda"],
+  "environments": {
+    "runtime": {"packages": ["python=3.12", "snakemake=9.27.0", "pip"]},
+    "qc": {"packages": ["trim-galore=2.3.0"]},
+    "assembly": {"packages": ["unicycler=0.5.1", "spades=4.3.0"]},
+    "classification": {
+      "packages": ["python=3.12", "centrifuge-core=1.0.4.2", "cairo", "python-igraph", "pip"],
+      "pip": ["plasmidCC==1.0.1", "gplas==1.0.1"]
+    },
+    "mash": {"packages": ["mash=2.3"]}
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "purpose": "Bundled upstream wheels for internal installation acceptance",
+  "wheels": [
+    {
+      "requirement": "plasmidCC==1.0.1",
+      "filename": "plasmidcc-1.0.1-py3-none-any.whl",
+      "sha256": "638f48d13a2cc41983f332f2ac9c3da6ccd43d27ad414af1b514c7a53b35ba93",
+      "bytes": 20055,
+      "tag": "py3-none-any",
+      "source": "Locally built upstream package wheel retained in the project workspace; includes its upstream license."
+    },
+    {
+      "requirement": "gplas==1.0.1",
+      "filename": "gplas-1.0.1-py3-none-any.whl",
+      "sha256": "243c8a5eea37ccf9481c8a10126b69f265d2252b0426854aca20242375f2a51a",
+      "bytes": 48442,
+      "tag": "py3-none-any",
+      "source": "Locally built upstream package wheel retained in the project workspace; includes its upstream license."
+    }
+  ]
+}

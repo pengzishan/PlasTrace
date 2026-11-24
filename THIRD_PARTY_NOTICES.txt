@@ -1,0 +1,18 @@
+This archive includes locally built upstream plasmidCC 1.0.1 and gplas 1.0.1
+pure-Python wheels. Their upstream license files remain inside the wheels:
+plasmidCC: MIT; gplas: GNU General Public License version 3.
+Recorded filenames, sizes and SHA256 values are in resources/wheelhouse/manifest.json.
+Other tools and databases are obtained separately.
+
+Trim Galore: https://github.com/FelixKrueger/TrimGalore
+Unicycler: https://github.com/rrwick/Unicycler
+SPAdes: https://github.com/ablab/spades
+plasmidCC: https://gitlab.com/mmb-umcu/plasmidCC
+gplasCC: https://gitlab.com/mmb-umcu/gplascc
+Mash: https://github.com/marbl/Mash
+Snakemake: https://snakemake.readthedocs.io/
+Micromamba: https://mamba.readthedocs.io/en/stable/installation/micromamba-installation.html
+Reference databases: original plasmidCC providers on Zenodo; record identifiers
+and selected archive checksums are saved during database preparation.
+
+No third-party ownership or license is replaced by the PlasTrace license.

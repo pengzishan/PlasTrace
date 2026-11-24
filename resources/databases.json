@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "provider": "Official plasmidCC databases on Zenodo",
+  "databases": {
+    "General": {"record": "7431957", "archive": "general_plasmid_db.tar.gz", "index": "general_plasmid_db"},
+    "Escherichia_coli": {"record": "1311641", "archive": "chromosome_plasmid_db.tar.gz", "index": "chromosome_plasmid_db"},
+    "Klebsiella_pneumoniae": {"record": "7194565", "archive": "K_pneumoniae_plasmid_db.tar.gz", "index": "K_pneumoniae_plasmid_db"},
+    "Acinetobacter_baumannii": {"record": "7326823", "archive": "A_baumannii_plasmid_db.tar.gz", "index": "A_baumannii_plasmid_db"},
+    "Staphylococcus_aureus": {"record": "7133406", "archive": "S_aureus_plasmid_db.tar.gz", "index": "S_aureus_plasmid_db"},
+    "Salmonella_enterica": {"record": "7133407", "archive": "S_enterica_plasmid_db.tar.gz", "index": "S_enterica_plasmid_db"},
+    "Enterococcus_faecium": {"record": "10472051", "archive": "E_faecium_centrifuge_db.tar.gz", "index": "E_faecium_c_plasmid_db"},
+    "Enterococcus_faecalis": {"record": "10471306", "archive": "E_faecalis_centrifuge_db.tar.gz", "index": "E_faecalis_c_plasmid_db"}
+  }
+}

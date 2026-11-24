@@ -1,0 +1,109 @@
+{
+  "schema_version": "0.1.2",
+  "status": "engineering_contract",
+  "missing_value": "NA",
+  "encoding": "UTF-8",
+  "delimiter": "TAB",
+  "sample_status": ["pending", "success", "success_zero_bins", "failed", "not_analyzed", "imported"],
+  "stage_status": ["pending", "running", "success", "success_zero_bins", "failed", "not_analyzed", "imported"],
+  "stage_transitions": {
+    "pending": ["running", "not_analyzed", "imported"],
+    "running": ["success", "success_zero_bins", "failed"],
+    "success": [], "success_zero_bins": [], "failed": [], "not_analyzed": [], "imported": []
+  },
+  "tables": {
+    "sample_selection": {
+      "primary_key": ["sample_id"],
+      "columns": {"sample_id": "str", "input_status": "sample_status", "included": "bool", "reason": "str?", "bin_count": "int?"}
+    },
+    "samples": {
+      "primary_key": ["sample_id"],
+      "columns": {
+        "sample_id": "str", "species": "str?", "entry_stage": "entry_stage?", "selected_source": "entry_stage?",
+        "status": "sample_status", "reason": "str?", "target": "target",
+        "planning_status": "planning_status", "capabilities": "json", "import_complete": "bool",
+        "bin_count": "int?"
+      }
+    },
+    "inputs": {
+      "primary_key": ["sample_id", "role", "absolute_path"],
+      "columns": {
+        "sample_id": "str", "role": "str", "absolute_path": "str", "size_bytes": "int",
+        "sha256": "sha256", "source_stage": "str", "source_run_id": "str?", "selected": "bool"
+      }
+    },
+    "stage_status": {
+      "primary_key": ["sample_id", "stage"],
+      "columns": {
+        "sample_id": "str", "stage": "stage", "status": "stage_status", "reason": "str?",
+        "started_at": "str?", "finished_at": "str?", "exit_code": "int?"
+      }
+    },
+    "assemblies": {
+      "primary_key": ["sample_id", "assembly_id"],
+      "columns": {
+        "sample_id": "str", "fasta_path": "str?", "gfa_path": "str?", "assembler": "str?",
+        "assembler_version": "str?", "assembly_id": "str", "validation_status": "str"
+      }
+    },
+    "nodes": {
+      "primary_key": ["sample_id", "assembly_id", "graph_node_id", "fasta_record_id"],
+      "columns": {
+        "sample_id": "str", "assembly_id": "str", "graph_node_id": "str",
+        "fasta_record_id": "str?", "mapping_type": "str", "orientation": "str?", "sequence_sha256": "sha256?"
+      }
+    },
+    "predictions": {
+      "primary_key": ["sample_id", "assembly_id", "node_id"],
+      "columns": {
+        "sample_id": "str", "assembly_id": "str", "node_id": "str", "classifier_record_id": "str?",
+        "prediction": "prediction", "length": "int", "score_type": "str",
+        "score_chromosome": "float?", "score_plasmid": "float?",
+        "prob_chromosome": "probability?", "prob_plasmid": "probability?", "reason": "str?"
+      }
+    },
+    "bins": {
+      "primary_key": ["bin_id"],
+      "columns": {
+        "bin_id": "str", "sample_id": "str", "fasta_path": "str", "sha256": "sha256",
+        "length_bp": "int", "contig_count": "int", "origin": "str", "source_run_id": "str?",
+        "pair_id": "str?", "classifier_backend": "str?", "binner_backend": "str?",
+        "classifier_version": "str?", "binner_version": "str?", "model_id": "str?",
+        "database_id": "str?", "database_version": "str?"
+      }
+    },
+    "bin_nodes": {
+      "primary_key": ["bin_id", "sample_id", "assembly_id", "node_id"],
+      "columns": {"bin_id": "str", "sample_id": "str", "assembly_id": "str", "node_id": "str"}
+    },
+    "distances": {
+      "primary_key": ["bin_a", "bin_b"],
+      "columns": {"bin_a": "str", "bin_b": "str", "mash_distance": "probability", "p_value": "probability", "shared_hashes": "str"}
+    },
+    "edges": {
+      "primary_key": ["bin_a", "bin_b"],
+      "columns": {"bin_a": "str", "bin_b": "str", "distance": "probability"}
+    },
+    "clusters": {
+      "primary_key": ["bin_id"],
+      "columns": {"bin_id": "str", "cluster_id": "str", "cluster_size": "int", "cluster_type": "cluster_type"}
+    }
+  },
+  "enums": {
+    "entry_stage": ["reads", "assembly", "bins", "clusters"],
+    "stage": ["scan", "qc", "assemble", "classify", "bin", "cluster", "matrix", "report"],
+    "target": ["scan", "classify", "bin", "cluster", "matrix", "report"],
+    "planning_status": ["ready", "limited", "blocked", "invalid", "excluded"],
+    "prediction": ["plasmid", "chromosome", "unclassified", "filtered", "not_reported"],
+    "cluster_type": ["singleton", "non_singleton"]
+  },
+  "matrix": {
+    "filename": "cluster_isolate_bin_derived.tsv",
+    "row_key": "cluster_id",
+    "column_keys": "unique eligible sample_id values",
+    "values": [0, 1],
+    "include_singletons": true,
+    "failed_or_unanalyzed_samples": "exclude explicitly in partial mode; otherwise block matrix",
+    "zero_means": "not detected by valid bin analysis or explicitly complete import; not biological absence"
+  }
+}
