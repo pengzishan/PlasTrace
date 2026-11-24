@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+environments/
+bootstrap/
+downloads/
+results/
+PlasTrace_results/
+dist/
+build/
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+*.cf
+.env
