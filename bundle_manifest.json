@@ -27,7 +27,7 @@
     "PlasTrace/profiles.py": "78133d7490a0140278bec918ca96aeac8d5dd1aff6a70eea3c937a1dadf73f79",
     "PlasTrace/reads.py": "ba3eabcec955c975f249c8fe5f140383abbed64d2ecb82a13f34555cced426ae",
     "PlasTrace/release.py": "c2575a5f8053e9ecfa66dd2a8c10f1b20e976ea95468f942274224d71a833a17",
-    "PlasTrace/report.py": "300069b27eb9bc496330c4c0f2cad7b48f9605d20ccf791605375966050f5065",
+    "PlasTrace/report.py": "09f5e8eefb06feb47fc04cd0b215f578c65f08b018a9c2dba02cdabdfea9e0db",
     "PlasTrace/reuse.py": "91a9c8d4b424357a948da05e9c1d4e97bff53ae1ad0c4fbb4434b55a37a6d8d4",
     "PlasTrace/run.py": "233fab936ce4f60d1b672693b19ab174a8a5c2fa7baa219d89f861615ab269a2",
     "PlasTrace/scan.py": "6b7ef4a45ad3cded8a4e7bd5438d74c40707bd940abb98b83d00018926089962",
@@ -37,7 +37,7 @@
     "PlasTrace/stages.py": "ce0e50fa17aa3deeb2bc8d5081b3c8dd44f56f9a2b4d0578e6f35706df3064a1",
     "PlasTrace/timeouts.py": "970ef9bbf20fee0e7f53358f63e08d66bbced09388847339124f433c037d3422",
     "PlasTrace/workflow.py": "1b1c48b752d7912bcc1cf573b5373502e98de373d8bc129056145a0ddc256e7f",
-    "README.md": "d8d9c65cbdbc46f090b1455c0a8ed7a915e3067244c32efdf116d412a33a6d33",
+    "README.md": "7ac454a36516bfa4724ff4b27c6e46cbb89bf60d0981e67b48476e29ae646c73",
     "THIRD_PARTY_NOTICES.txt": "26747d51b94898f89fb06d1c9a9066a819d153479d7e190832d6e938ceef1c93",
     "install.sh": "ff5ef0c7432d781b302d67bd916459af57a762f7c59adb67dbd7d7fb24342205",
     "pyproject.toml": "c99f4d97f8e8f17b65882eab9a04cae2471ca8b0968f79e31d4d1d365a943fc3",
@@ -50,7 +50,9 @@
     "resources/wheelhouse/manifest.json": "8bd2fa9f5b554a48b9dc882ff20315998f783c17fb3cd014024c72c3b79f89bb",
     "resources/wheelhouse/plasmidcc-1.0.1-py3-none-any.whl": "638f48d13a2cc41983f332f2ac9c3da6ccd43d27ad414af1b514c7a53b35ba93",
     "scripts/PlasTrace.py": "9d83243d2d2b8e9ac8a957a59dd132ef10b9c2933b60e366c14bcdbec47e8f3c",
-    "scripts/check_report.py": "8fc1bdcacca0028ba1dee75a53f03c7b543c62aa92da0e0e8dfb45c3d1f571b2",
     "scripts/setup_distribution.py": "d4956d218f2e8144d2de6adb9a6884cf3360ce792d8f86b95e1724edc51deef4"
-  }
+  },
+  "report_language": "en",
+  "based_on_bundle_sha256": "99b082b4c92e23a846563fffb20a371ddda701fd5821fa1ca1a3ac919e4d2b34",
+  "based_on_manifest_sha256": "6d7741e05b2c7a94c07a159622152add14ad1fcb4b66eea4ecb6f387c37a1093"
 }

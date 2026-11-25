@@ -65,3 +65,5 @@ matrix; unresolved fragment details are included when available.
 
 Distribution status: internal installation acceptance. All rights reserved;
 see LICENSE. Public redistribution has not been authorized.
+
+The normal analysis command generates an English HTML report.
