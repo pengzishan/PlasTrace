@@ -1,45 +1,46 @@
-# PlasTrace 安装与使用步骤
+# PlasTrace installation and usage
 
-适用于 Linux x86_64 上的 PlasTrace 0.1.0（内部构建 `install-check-12`）。示例路径可按本机或集群的目录设置替换。首次安装准备工具和一个默认数据库，之后通过同一个 `PlasTrace` 入口提交分析。
+This guide covers PlasTrace 0.1.0 on Linux x86_64. Adjust the example paths for your workstation or cluster. Run the installer once to prepare the tools and a default database, then use the `PlasTrace` command for analysis.
 
-## 1. 准备软件包和官方数据库
+## 1. Obtain the software and reference database
 
-1. 打开仓库中的 [PlasTrace 0.1.0 完整安装包](../installers/PlasTrace-0.1.0.tar.gz)，点击下载原始文件的按钮（Download raw file）。同时下载 [SHA256 校验文件](../installers/PlasTrace-0.1.0.tar.gz.sha256)。当前安装包对应内部构建 `install-check-12`。
-2. 按分析对象选择一个数据库。在可联网的机器打开下表的 Zenodo 记录，从 Files 下载对应归档并记下该文件公示的 MD5。将软件包和数据库归档放在运行服务器的可访问位置。服务器已有同一归档时，直接使用原文件。已有解压索引时，使用第 2.2 节。
-3. General 归档约 29.8 GB，解压后的索引约 50.3 GB。为归档、解压索引、工具环境、缓存和分析结果分别预留空间。其他库的归档大小以各自 Zenodo 记录为准。
+1. Open the [complete PlasTrace 0.1.0 installation archive](../installers/PlasTrace-0.1.0.tar.gz) and select **Download raw file**. Also download the [SHA-256 checksum file](../installers/PlasTrace-0.1.0.tar.gz.sha256).
+2. Select a database for your samples. On a computer with internet access, open its Zenodo record below, download the archive from **Files**, and record the published MD5 checksum. Transfer the installation archive and database archive to a location accessible from the analysis server. An existing copy of the same database archive can be used directly. For extracted indexes, follow Section 2.2.
+3. The General archive is approximately 29.8 GB, and its extracted indexes occupy approximately 50.3 GB. Allow space for the archive, indexes, tool environments, package caches, and analysis outputs. Sizes for other databases are listed in their Zenodo records.
 
-下表以随包的 plasmidCC 1.0.1 下载地址和安装器登记为准。General 与六个专用库也列在 gplasCC 论文的 Data availability 中。大肠杆菌条目沿用上游软件链接的既有 Centrifuge 索引。 [gplasCC 论文](https://doi.org/10.1093/nargab/lqag028) · [上游大肠杆菌库下载说明](https://gitlab.com/mmb-umcu/plasmid-ec-allspecies/-/tree/1.3.1?ref_type=tags#database-downloads)
+The database locations below follow the bundled plasmidCC 1.0.1 download definitions and the installer registry. The gplasCC paper lists General and the six additional species-specific databases. The *E. coli* entry uses the existing Centrifuge index linked by the upstream software. [gplasCC paper](https://doi.org/10.1093/nargab/lqag028) · [Upstream E. coli database instructions](https://gitlab.com/mmb-umcu/plasmid-ec-allspecies/-/tree/1.3.1?ref_type=tags#database-downloads)
 
-| `--database` 值 | 官方 Zenodo 记录 | 原始归档下载 | 解压后的索引名前缀 |
+| `--database` value | Official Zenodo record | Database archive | Extracted index prefix |
 |---|---|---|---|
-| `General`（默认，通用库） | [7431957](https://zenodo.org/records/7431957) | [general_plasmid_db.tar.gz](https://zenodo.org/record/7431957/files/general_plasmid_db.tar.gz) | `general_plasmid_db` |
-| `Escherichia_coli`（大肠杆菌） | [1311641](https://zenodo.org/records/1311641) | [chromosome_plasmid_db.tar.gz](https://zenodo.org/record/1311641/files/chromosome_plasmid_db.tar.gz) | `chromosome_plasmid_db` |
-| `Klebsiella_pneumoniae`（肺炎克雷伯菌） | [7194565](https://zenodo.org/records/7194565) | [K_pneumoniae_plasmid_db.tar.gz](https://zenodo.org/record/7194565/files/K_pneumoniae_plasmid_db.tar.gz) | `K_pneumoniae_plasmid_db` |
-| `Acinetobacter_baumannii`（鲍曼不动杆菌） | [7326823](https://zenodo.org/records/7326823) | [A_baumannii_plasmid_db.tar.gz](https://zenodo.org/record/7326823/files/A_baumannii_plasmid_db.tar.gz) | `A_baumannii_plasmid_db` |
-| `Staphylococcus_aureus`（金黄色葡萄球菌） | [7133406](https://zenodo.org/records/7133406) | [S_aureus_plasmid_db.tar.gz](https://zenodo.org/record/7133406/files/S_aureus_plasmid_db.tar.gz) | `S_aureus_plasmid_db` |
-| `Salmonella_enterica`（肠沙门菌） | [7133407](https://zenodo.org/records/7133407) | [S_enterica_plasmid_db.tar.gz](https://zenodo.org/record/7133407/files/S_enterica_plasmid_db.tar.gz) | `S_enterica_plasmid_db` |
-| `Enterococcus_faecium`（屎肠球菌） | [10472051](https://zenodo.org/records/10472051) | [E_faecium_centrifuge_db.tar.gz](https://zenodo.org/records/10472051/files/E_faecium_centrifuge_db.tar.gz) | `E_faecium_c_plasmid_db` |
-| `Enterococcus_faecalis`（粪肠球菌） | [10471306](https://zenodo.org/records/10471306) | [E_faecalis_centrifuge_db.tar.gz](https://zenodo.org/records/10471306/files/E_faecalis_centrifuge_db.tar.gz) | `E_faecalis_c_plasmid_db` |
+| `General` (default) | [7431957](https://zenodo.org/records/7431957) | [general_plasmid_db.tar.gz](https://zenodo.org/record/7431957/files/general_plasmid_db.tar.gz) | `general_plasmid_db` |
+| `Escherichia_coli` | [1311641](https://zenodo.org/records/1311641) | [chromosome_plasmid_db.tar.gz](https://zenodo.org/record/1311641/files/chromosome_plasmid_db.tar.gz) | `chromosome_plasmid_db` |
+| `Klebsiella_pneumoniae` | [7194565](https://zenodo.org/records/7194565) | [K_pneumoniae_plasmid_db.tar.gz](https://zenodo.org/record/7194565/files/K_pneumoniae_plasmid_db.tar.gz) | `K_pneumoniae_plasmid_db` |
+| `Acinetobacter_baumannii` | [7326823](https://zenodo.org/records/7326823) | [A_baumannii_plasmid_db.tar.gz](https://zenodo.org/record/7326823/files/A_baumannii_plasmid_db.tar.gz) | `A_baumannii_plasmid_db` |
+| `Staphylococcus_aureus` | [7133406](https://zenodo.org/records/7133406) | [S_aureus_plasmid_db.tar.gz](https://zenodo.org/record/7133406/files/S_aureus_plasmid_db.tar.gz) | `S_aureus_plasmid_db` |
+| `Salmonella_enterica` | [7133407](https://zenodo.org/records/7133407) | [S_enterica_plasmid_db.tar.gz](https://zenodo.org/record/7133407/files/S_enterica_plasmid_db.tar.gz) | `S_enterica_plasmid_db` |
+| `Enterococcus_faecium` | [10472051](https://zenodo.org/records/10472051) | [E_faecium_centrifuge_db.tar.gz](https://zenodo.org/records/10472051/files/E_faecium_centrifuge_db.tar.gz) | `E_faecium_c_plasmid_db` |
+| `Enterococcus_faecalis` | [10471306](https://zenodo.org/records/10471306) | [E_faecalis_centrifuge_db.tar.gz](https://zenodo.org/records/10471306/files/E_faecalis_centrifuge_db.tar.gz) | `E_faecalis_c_plasmid_db` |
 
-## 2. 运行一次安装器
+## 2. Run the installer
 
-将下载的文件放在下例的 `$HOME/plastrace-install-media`，或将路径改为文件实际所在目录。在站点允许执行安装的 Linux 环境中解压软件包。安装目标用独立目录，与解压的软件目录分开。
+Place the downloaded files in `$HOME/plastrace-install-media`, or adjust the path to their actual location. Use a Linux session where installation is permitted by your site. Choose an installation prefix separate from the extracted source directory.
 
 ```bash
 PT_MEDIA="$HOME/plastrace-install-media"
 PT_PREFIX="$HOME/software/PlasTrace"
 cd "$PT_MEDIA"
+sha256sum -c PlasTrace-0.1.0.tar.gz.sha256
 tar -xzf PlasTrace-0.1.0.tar.gz
 cd PlasTrace-0.1.0
 ```
 
-从 `installers/PlasTrace-0.1.0.tar.gz` 解压得到的独立目录运行安装器。冻结第 12 包会核验目录内的完整文件清单，GitHub 仓库还包含额外文档和版本管理文件，因此安装步骤使用上面的完整安装压缩包。可在解压前于归档所在目录执行 `sha256sum -c PlasTrace-0.1.0.tar.gz.sha256` 核验下载文件。
+Run the installer from the directory extracted from `installers/PlasTrace-0.1.0.tar.gz`. The installer verifies the archive's complete payload manifest. The GitHub repository also contains documentation and version-control files, so use the installation archive for the steps in this guide.
 
-在解压目录中选择以下一种数据库准备方式。首次安装所需的工具及依赖仍需通过包管理源取得。必要时可用 `--channel-base` 和 `--pip-index-url` 选择站点可达的 Conda 与 Python 镜像。安装器使用已有的 Conda、Mamba 或 Micromamba，也可以通过 `--manager` 指定。如果没有这些工具，安装器会从 Micromamba 官方来源引导安装。
+Choose one of the database preparation methods below. Initial tool installation requires access to the selected package sources. Use `--channel-base` and `--pip-index-url` when your site provides accessible Conda and Python package mirrors. The installer can use Conda, Mamba, or Micromamba, and accepts an explicit executable through `--manager`. If none is available, `install.sh` can bootstrap Micromamba from its official source.
 
-### 2.1 使用已下载的原始归档（推荐）
+### 2.1 Install from a downloaded database archive
 
-把原始归档保持为 `.tar.gz`，将其路径和对应的官方 MD5 一起交给安装器。以下是 General 示例。换用专用库时，将 `--database`、归档路径和 MD5 一同替换。
+Keep the database archive in `.tar.gz` format and supply its path together with the published MD5 checksum. For General, run the following command. For a species-specific database, change the database name, archive path, and checksum together.
 
 ```bash
 bash install.sh --prefix "$PT_PREFIX" \
@@ -48,11 +49,11 @@ bash install.sh --prefix "$PT_PREFIX" \
   --archive-md5 1194df632d748d00210b0f7201ae199b
 ```
 
-安装器校验归档并将索引解包到 `<安装目录>/databases/<库名>/indexes/`。同时给出归档和 MD5 时，数据库准备这一步无需访问 Zenodo。只传 `--database-archive` 时，安装器仍会向 Zenodo 请求校验元数据。
+The installer verifies the archive and extracts its indexes to `<prefix>/databases/<database>/indexes/`. Supplying both the archive and its MD5 checksum allows database preparation without contacting Zenodo. With `--database-archive` alone, the installer requests checksum metadata from Zenodo.
 
-### 2.2 复用已有的三份索引
+### 2.2 Use existing database indexes
 
-如果已由管理员准备索引，或已校验官方归档并自行解压，提供三份索引的共同前缀。将示例里的 `/shared/databases/` 路径改为实际位置。三份 `.1.cf`、`.2.cf`、`.3.cf` 文件应在分析节点上可读，前缀中省略后缀。
+Provide the common prefix of three indexes prepared by your administrator or extracted from a verified official archive. Replace the example `/shared/databases/` path with the actual location. The `.1.cf`, `.2.cf`, and `.3.cf` files must be readable on the analysis node. Omit these suffixes from the prefix argument.
 
 ```bash
 bash install.sh --prefix "$PT_PREFIX" \
@@ -60,29 +61,29 @@ bash install.sh --prefix "$PT_PREFIX" \
   --database-prefix /shared/databases/General/general_plasmid_db
 ```
 
-同样可以使用第 1 节的任一专用库，将 `--database` 和前缀一起替换。这条路径直接引用现有索引。使用现成索引时，请保留数据库记录号和文件校验记录，便于追溯来源。
+Any species-specific database in Section 1 can be selected by changing both `--database` and the index prefix. This method references the existing files directly. Retain the database record identifier and file checksums for provenance.
 
-### 2.3 在可访问 Zenodo 的服务器上自动准备数据库（可选）
+### 2.3 Download the database during installation
 
-新安装时只给库名，由安装器获取官方元数据，下载、校验并解包所选归档。示例也可替换为任一专用库。
+On a server that can access Zenodo, provide the database name and let the installer retrieve metadata, download the archive, verify it, and extract the indexes.
 
 ```bash
 bash install.sh --prefix "$PT_PREFIX" --database General
 ```
 
-### 2.4 确认安装
+### 2.4 Check the installation
 
-安装器自动准备五个环境并执行八项原生工具版本检查。成功时显示 `PlasTrace 0.1.0 is ready.`，安装记录见 `<安装目录>/installation.json` 和 `<安装目录>/logs/install.log`。
+A fresh installation prepares five environments and runs eight native tool version checks. Successful installation prints `PlasTrace 0.1.0 is ready.`. Installation records are saved to `<prefix>/installation.json` and `<prefix>/logs/install.log`.
 
-| 安装内容 | 安装目录下的位置 |
+| Installed component | Location under the installation prefix |
 |---|---|
-| PlasTrace 程序 | `application/releases/0.1.0/` |
-| Python 3.12、Snakemake 9.27.0 | `environments/runtime/` |
-| Trim Galore 2.3.0 及依赖 | `environments/qc/` |
-| Unicycler 0.5.1、SPAdes 4.3.0 及依赖 | `environments/assembly/` |
-| Centrifuge、plasmidCC 1.0.1、gplas 1.0.1 及依赖 | `environments/classification/` |
+| PlasTrace application | `application/releases/0.1.0/` |
+| Python 3.12 and Snakemake 9.27.0 | `environments/runtime/` |
+| Trim Galore 2.3.0 and dependencies | `environments/qc/` |
+| Unicycler 0.5.1, SPAdes 4.3.0, and dependencies | `environments/assembly/` |
+| Centrifuge, plasmidCC 1.0.1, gplas 1.0.1, and dependencies | `environments/classification/` |
 | Mash 2.3 | `environments/mash/` |
-| 默认配置、运行配置及固定入口 | `settings.json`、`profiles/default/`、`bin/PlasTrace` |
+| Settings, execution profile, and command | `settings.json`, `profiles/default/`, `bin/PlasTrace` |
 
 ```bash
 PT="$PT_PREFIX/bin/PlasTrace"
@@ -90,24 +91,24 @@ PT="$PT_PREFIX/bin/PlasTrace"
 "$PT" show-config --command dag --split-stages --from reads --check-paths
 ```
 
-第二条命令查看安装配置及工具和索引路径。以后可直接使用 `bin/PlasTrace`，由启动器选择工具环境。
+The second command shows the analysis configuration and checks the tool and index paths. Subsequent analyses use `bin/PlasTrace`, whose launcher selects the required tool environments.
 
-## 3. 准备输入并运行分析
+## 3. Prepare input and run an analysis
 
-将双端短读长数据放在一个目录内。平铺文件可用 `sampleA_1.fastq.gz`、`sampleA_2.fastq.gz` 或 `sampleA_R1.fastq.gz`、`sampleA_R2.fastq.gz` 这样的成对命名。文件分散或命名不规则时，改用 `--samplesheet`，提供含 `sample_id`、`read1`、`read2` 三列的 TSV。相对读段路径以样本表所在目录为基准。
+Place paired-end reads in an input directory. Supported filename pairs include `sampleA_1.fastq.gz` and `sampleA_2.fastq.gz`, or `sampleA_R1.fastq.gz` and `sampleA_R2.fastq.gz`. For scattered files or irregular names, use `--samplesheet` with a TSV containing `sample_id`, `read1`, and `read2`. Relative read paths are resolved from the sample sheet's directory.
 
-在已获得计算资源的 Linux 会话中运行以下命令，并使用新的结果目录。新开终端时，先将 `PT` 指向安装目录内的绝对入口。
+Run the following command in a Linux session with allocated compute resources, using a new output directory. Set `PT` to the absolute installed command path when opening a new terminal.
 
 ```bash
 PT="$HOME/software/PlasTrace/bin/PlasTrace"
 "$PT" --from reads --input /path/to/fastq --output /path/to/new_run
 ```
 
-省略样本筛选时，发现的全部样本会进入队列。只处理其中几株时，加 `--select-samples sampleA,sampleB`。默认一次安排整个队列。需要内部自动分批时，加 `--batch --batch-size 10`，最后仍对整个队列统一生成矩阵和报告。
+All discovered samples are included by default. With directory input, add `--select-samples sampleA,sampleB` to select specific samples. The workflow normally schedules the full cohort. Add `--batch --batch-size 10` for automatic internal batching. The final batch generates the cohort-wide matrix and report.
 
-### 使用已准备的其他官方数据库
+### Use another prepared database
 
-同一安装可在分析时改用另一个已就绪的官方索引。将匹配的物种值和索引前缀一并传入，使用独立输出目录。下面以粪肠球菌为例。索引可来自共享盘，也可以来自已校验并解压的原始归档。常规分析直接读取配置或命令行指定的索引。
+To analyze another species, supply its species declaration and matching index prefix together, and use a new output directory. The indexes may be on shared storage or extracted from a verified official archive. For *Enterococcus faecalis*, run the following command.
 
 ```bash
 "$PT" --from reads \
@@ -116,25 +117,25 @@ PT="$HOME/software/PlasTrace/bin/PlasTrace"
   --database-prefix /shared/databases/Enterococcus_faecalis/E_faecalis_c_plasmid_db
 ```
 
-`--species` 声明该队列的分类设置，具体使用哪个索引由 `--database-prefix` 或已安装配置决定。一次从 reads 或 GFA 运行使用一个数据库。不同专用库的样本分别运行。若已有有效的 GFA、匹配分类结果或完整候选分箱，可分别用 `--from assembly`、`--from classification`、`--from bins` 开始。后两种起点跳过分类步骤。
+`--species` declares the classification setting. The selected index comes from `--database-prefix` or the installed configuration. Each reads- or assembly-entry run uses one database. Analyze cohorts requiring different databases in separate runs. Existing assembly graphs, matching classification results, or complete candidate-bin inputs can be processed with `--from assembly`, `--from classification`, or `--from bins`, respectively. Classification- and bins-entry runs start after classification.
 
-## 4. 在本机或不同集群上运行
+## 4. Run on a workstation or cluster
 
-独立 Linux 主机可以在终端执行第 2 节安装和第 3 节分析命令。共享集群上，按站点要求在允许的节点安装，并为分析申请**同一节点**的 CPU、内存和时限。计算会话已获批时，直接执行同样的分析命令。需要后台运行时，将分析命令写入作业脚本，按本站方式提交。
+On a standalone Linux workstation, use the installation and analysis commands in Sections 2 and 3. On a shared cluster, follow site rules for installation and request CPU, memory, and wall time on a single node. In an allocated interactive session, run the same analysis command. For background execution, submit it through your site's scheduler.
 
-第 12 包在已获得的单节点资源内用 Snakemake 调度各阶段。新安装的分析配置默认 `--cores 8 --threads 8 --memory-mb 65536`。资源申请应覆盖工作流设置和实际开销。默认调度配置给分类和分箱任务分别预留 61440 MB。调整资源时，确保 `--threads`、`--cores` 和内存预算与获配资源相符，并为对应阶段留出足够内存。
+PlasTrace uses Snakemake within the allocated node. A fresh installation defaults to `--cores 8 --threads 8 --memory-mb 65536`. The allocation must cover the workflow budget and execution overhead. The default scheduler reservations are 61440 MB for each classification or binning task. Keep `--threads`, `--cores`, and the memory budget consistent with the granted resources and the requirements of individual stages.
 
-| 执行环境 | 如何启动同一分析命令 |
+| Execution environment | Starting the analysis |
 |---|---|
-| 独立 Linux 主机或已获批的交互计算会话 | 直接运行第 3 节命令 |
-| SGE | 使用本站作业脚本和 `qsub`，按站点要求填写并行环境、核数、内存、时限及日志参数 |
-| Slurm | 使用 `sbatch` 提交脚本，按站点填写 `#SBATCH` 中的单节点、CPU、内存及队列参数 |
-| PBS | 使用 `qsub` 提交带有本站 `#PBS` 资源参数的脚本 |
-| LSF | 使用 `bsub`，按站点模板设置单节点资源、队列和日志 |
+| Standalone Linux or allocated interactive session | Run the command in Section 3 |
+| SGE | Submit through `qsub` with the site's parallel environment, CPU, memory, time, and log settings |
+| Slurm | Submit through `sbatch` with the site's single-node CPU, memory, time, and partition settings |
+| PBS | Submit through `qsub` with the site's PBS resource settings |
+| LSF | Submit through `bsub` with the site's single-node resource and queue settings |
 
-第 12 包已有 SGE 运行记录。其他行说明站点如何启动同一个单节点分析命令。站点的队列名、账户参数、内存计量及日志路径按本地说明填写。 [Slurm sbatch](https://slurm.schedmd.com/sbatch.html) · [PBS 用户指南](https://help.altair.com/2024.1.0/PBS%20Professional/PBSReferenceGuide2024.1.pdf) · [常见集群提交方式](https://training.nextflow.io/latest/config_exec/01_packaging_and_execution/#2-select-an-execution-platform)
+PlasTrace has been run under SGE. The other entries describe how site schedulers can launch the same single-node command. Queue names, account settings, memory units, and time limits follow local documentation. [Slurm sbatch](https://slurm.schedmd.com/sbatch.html) · [PBS user guide](https://help.altair.com/2024.1.0/PBS%20Professional/PBSReferenceGuide2024.1.pdf) · [Scheduler examples](https://training.nextflow.io/latest/config_exec/01_packaging_and_execution/#2-select-an-execution-platform)
 
-后台运行时，可把以下内容保存为 `run-plastrace.sh`。将软件、输入和输出改成计算节点能访问的绝对路径。使用专用库时，将第 3 节的库名和索引前缀一并加到脚本命令里。
+For background execution, save the following as `run-plastrace.sh`, using absolute paths accessible from the compute node. Add the species declaration and index prefix from Section 3 when selecting another database.
 
 ```bash
 #!/usr/bin/env bash
@@ -143,15 +144,15 @@ exec /path/to/PlasTrace/bin/PlasTrace \
   --cores 8 --threads 8 --memory-mb 65536
 ```
 
-以 Slurm 为例，可以用以下命令提交。这里的 72G 和 24 小时是资源申请示例，按站点和本次数据量调整。在 SGE、PBS 或 LSF 上，沿用同一个脚本主体，按上表申请资源并提交。
+For example, submit it to Slurm as follows. Adjust the example 72G allocation and 24-hour limit to your site's requirements and dataset. Under SGE, PBS, or LSF, submit the same script with the corresponding site-specific resource settings.
 
 ```bash
 sbatch --nodes=1 --ntasks=1 --cpus-per-task=8 --mem=72G --time=24:00:00 run-plastrace.sh
 ```
 
-## 5. 查看进度、结果并恢复中断的运行
+## 5. Check progress, view results, and resume
 
-1. 用本站的调度命令查看作业是否启动。SGE 可用 `qstat -u "$USER"`，Slurm 可用 `squeue -u "$USER"`。
-2. 去输出目录读取 `dag.json` 中的 `invocation` 字段，再查看对应目录下的 `snakemake.stderr`。例如首次调用可查看 `logs/invocation-001/snakemake.stderr`。
-3. 等顶层 `dag.json` 显示 `status=success` 后，在本机浏览器打开输出目录中的 `results/report.html`。完整易读矩阵见 `results/cluster_isolate_readable.tsv`，原始矩阵见 `results/cluster_isolate_bin_derived.tsv`。矩阵行对应候选质粒簇，列对应样本。
-4. 作业中断时，确认原进程已退出，再用原构建、原输入及运行设置、同一输出目录加 `--resume`。PlasTrace 会核验并复用通过检查的已完成阶段。
+1. Check whether the job has started with your scheduler's status command. Examples include `qstat -u "$USER"` under SGE and `squeue -u "$USER"` under Slurm.
+2. Read the `invocation` field in the output directory's `dag.json`, then inspect `snakemake.stderr` in that invocation directory. The first invocation normally writes `logs/invocation-001/snakemake.stderr`.
+3. After the top-level `dag.json` reports `status=success`, open `results/report.html` in a browser. The report is in English. The matrix using display labels is `results/cluster_isolate_readable.tsv`, and the matrix using original cluster IDs is `results/cluster_isolate_bin_derived.tsv`. Rows represent candidate plasmid clusters, and columns represent samples.
+4. To resume interrupted work, confirm that the previous processes have exited, then use the same build, inputs, analysis settings, and output directory with `--resume`. PlasTrace verifies completed stages and reuses compatible results.

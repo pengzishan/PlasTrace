@@ -112,7 +112,7 @@ def no_initial_seed_products(native, nodes, raw, args, native_exit, *, confirmed
         native_exit_code=255,native_termination_reason='no_suitable_random_walk_initial_nodes',
         classification_candidate_count=len(candidates),unresolved_candidates=unresolved,recovered_fields=[],
         no_initial_seed_compatibility_applied=True,
-        completion_reason=f'分类检出{len(candidates)}个质粒相关片段，但无合格的随机游走初始节点，本次未重建候选；片段处置已保留，不代表真实无质粒。')
+        completion_reason=f'Classification found {len(candidates)} plasmid-associated contigs, but no eligible walk seed. No candidate bins were reconstructed. Contig dispositions were recorded. This result does not establish the absence of plasmids.')
 
 
 def no_candidates(raw):
@@ -177,7 +177,7 @@ def products(native, nodes, raw, args, sample, assembly, run_id, database_id,
         return [], [], dict(groups=[], raw_label_counts={'chromosome': len(raw)},
             extra_fasta_ignored=[], outcome='no_plasmid_candidates', native_bin_executed=False,
             classification_candidate_count=0, unresolved_candidates=[], recovered_fields=[],
-            completion_reason='本次分类未检出可供分箱的候选，已跳过分箱；不代表真实无质粒。')
+            completion_reason='Classification found no candidates for binning. The binning step was skipped. This result does not establish the absence of plasmids.')
 
     folder = native/'results'
     detail = native_table(folder/'sample_results.tab',
@@ -245,13 +245,13 @@ def products(native, nodes, raw, args, sample, assembly, run_id, database_id,
         row['fasta_path'] = str(folder/Path(row['fasta_path']).name)
     note = None
     if unresolved:
-        note = (f'存在{len(unresolved)}个未重建的质粒相关候选；未分箱及原生结果未报告的片段已单独记录。'
-                '矩阵0仅表示未恢复出该簇候选，不代表真实无质粒。')
+        note = (f'{len(unresolved)} plasmid-associated contigs were left outside the candidate bins. Unbinned contigs and contigs absent from the binner output were recorded separately. '
+                'A matrix value of 0 indicates that no candidate in that cluster was recovered. It does not establish the absence of plasmids.')
     chromosome_count = sum(r['native_disposition'] == 'native_chromosome_repeat' for r in unresolved)
     repeat_count = sum(r['native_disposition'] == 'native_repeat_unassigned' for r in unresolved)
     if chromosome_count or repeat_count:
-        note = (f'存在{len(unresolved)}个未纳入候选分箱的分类候选，其中{chromosome_count}个被原生工具归为染色体相关重复片段，'
-                f'{repeat_count}个重复片段未获最终分配；具体处置已单独记录，原分类标签保留。矩阵0不代表真实无质粒。')
+        note = (f'{len(unresolved)} contigs identified during classification were left outside the candidate bins. The binner classified {chromosome_count} as chromosome-associated repeats, and '
+                f'left {repeat_count} repeats unassigned. Dispositions were recorded separately with the original classification labels. A matrix value of 0 does not establish the absence of plasmids.')
     audit.update(outcome='completed_with_unresolved_candidates' if unresolved else 'recovered_bins',
         native_bin_executed=True, classification_candidate_count=len(candidates),
         unresolved_candidates=unresolved, recovered_fields=recovered, completion_reason=note,

@@ -230,16 +230,16 @@ def sample_note(sample):
 
 
 def fragment_classification(value):
-    return {'plasmid': '质粒相关', 'uncertain': '待定', 'unclassified': '未分类'}.get(value, value)
+    return {'plasmid': 'Plasmid-associated', 'uncertain': 'Uncertain', 'unclassified': 'Unclassified'}.get(value, value)
 
 
 def fragment_disposition(value):
-    return {'Unbinned': '未分箱（Unbinned）',
-            'Repeat_like': '重复相关片段（Repeat_like）',
-            'below_binner_threshold': '未达到分箱阈值',
-            'native_chromosome_repeat': '原生工具归为染色体相关重复片段',
-            'native_repeat_unassigned': '原生重复片段，未获最终分配',
-            'not_reported_by_native_no_walk_output': '原生分箱结果表未列出'}.get(value, value)
+    return {'Unbinned': 'Unbinned',
+            'Repeat_like': 'Repeat-like contig',
+            'below_binner_threshold': 'Below the binning threshold',
+            'native_chromosome_repeat': 'Chromosome-associated repeat according to the binner',
+            'native_repeat_unassigned': 'Repeat left unassigned by the binner',
+            'not_reported_by_native_no_walk_output': 'Absent from the binner output table'}.get(value, value)
 
 
 ENGLISH_FRAGMENTS = {
@@ -268,7 +268,7 @@ def write_fragment_table(folder, records):
         return
     with (folder/'unbinned_fragments.tsv').open('w', encoding='utf-8', newline='') as handle:
         writer = csv.writer(handle, delimiter='\t', lineterminator='\n')
-        writer.writerow(['样本', '片段节点', '片段名称', '长度 / bp', '分类结果', '分箱结果'])
+        writer.writerow(['Sample', 'Node ID', 'Contig name', 'Length (bp)', 'Classification', 'Binning disposition'])
         for row in records:
             writer.writerow([row['sample_id'], row['node_id'], row['contig_name'], row['length_bp'],
                              fragment_classification(row['raw_classification']),
