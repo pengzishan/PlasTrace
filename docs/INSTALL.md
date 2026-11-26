@@ -97,6 +97,8 @@ The second command shows the analysis configuration and checks the tool and inde
 
 Place paired-end reads in an input directory. Supported filename pairs include `sampleA_1.fastq.gz` and `sampleA_2.fastq.gz`, or `sampleA_R1.fastq.gz` and `sampleA_R2.fastq.gz`. For scattered files or irregular names, use `--samplesheet` with a TSV containing `sample_id`, `read1`, and `read2`. Relative read paths are resolved from the sample sheet's directory.
 
+See the [input guide](INPUTS.md) for directory layouts, a downloadable [`reads.tsv` template](templates/reads.tsv), and separate sample sheet templates for assembly graphs, classification results, and external bins.
+
 Run the following command in a Linux session with allocated compute resources, using a new output directory. Set `PT` to the absolute installed command path when opening a new terminal.
 
 ```bash

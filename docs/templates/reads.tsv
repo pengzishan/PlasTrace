@@ -1,0 +1,3 @@
+sample_id	read1	read2
+isolateA	fastq/seqA_R1.fastq.gz	fastq/seqA_R2.fastq.gz
+isolateB	fastq/seqB_R1.fastq.gz	fastq/seqB_R2.fastq.gz

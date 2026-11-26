@@ -1,0 +1,3 @@
+sample_id	bins_dir	bins_complete
+isolateA	bins/isolateA	true
+isolateB	bins/isolateB	true

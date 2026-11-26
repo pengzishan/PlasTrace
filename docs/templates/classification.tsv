@@ -1,0 +1,3 @@
+sample_id	assembly_gfa	classification_dir
+isolateA	graphs/isolateA.gfa	classification/isolateA
+isolateB	graphs/isolateB.gfa	classification/isolateB
