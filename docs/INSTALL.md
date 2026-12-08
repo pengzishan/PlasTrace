@@ -158,3 +158,5 @@ sbatch --nodes=1 --ntasks=1 --cpus-per-task=8 --mem=72G --time=24:00:00 run-plas
 2. Read the `invocation` field in the output directory's `dag.json`, then inspect `snakemake.stderr` in that invocation directory. The first invocation normally writes `logs/invocation-001/snakemake.stderr`.
 3. After the top-level `dag.json` reports `status=success`, open `results/report.html` in a browser. The report is in English. The matrix using display labels is `results/cluster_isolate_readable.tsv`, and the matrix using original cluster IDs is `results/cluster_isolate_bin_derived.tsv`. Rows represent candidate plasmid clusters, and columns represent samples.
 4. To resume interrupted work, confirm that the previous processes have exited, then use the same build, inputs, analysis settings, and output directory with `--resume`. PlasTrace verifies completed stages and reuses compatible results.
+
+For output file locations, table fields, candidate-bin FASTA paths, and assembly-node membership, see the [output guide](OUTPUTS.md).
