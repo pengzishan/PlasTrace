@@ -7,6 +7,12 @@ PlasTrace processes bacterial isolate paired-end reads, original assembly
 graphs, matching classification results, or candidate-bin inputs into candidate
 plasmid clusters, a cluster-by-isolate matrix, and a standalone offline report.
 
+## User guides
+
+- [Installation, database preparation, and running an analysis](docs/INSTALL.md)
+- [Input files, sample sheets, and intermediate entry points](docs/INPUTS.md)
+- [Results, table fields, and tracing candidate-bin sequences](docs/OUTPUTS.md)
+
 The included analysis backend uses Trim Galore, Unicycler, plasmidCC/gplasCC and
 Mash. The installation entry is install.sh; its --help option describes fresh
 installation and reuse of existing tool environments and databases. Daily
